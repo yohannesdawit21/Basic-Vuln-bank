@@ -1,0 +1,6 @@
+h1, h2 { color: #333; }
+ul { list-style: none; padding: 0; }
+li { margin: 8px 0; }
+form { margin-top: 20px; }
+input { margin: 4px; }
+/* Tailwind CSS is used for all styling. This file is intentionally left empty for custom overrides if needed. */

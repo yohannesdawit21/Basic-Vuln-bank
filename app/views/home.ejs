@@ -1,0 +1,55 @@
+<div class="hero fade-in">
+  <h1 class="hero-title" data-text="Initializing system...">Initializing system...</h1>
+  <p class="hero-subtitle">Welcome to the cybersecurity training dashboard</p>
+  <div class="live-clock"></div>
+  <div class="system-scan"></div>
+</div>
+<div class="container">
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+    <div class="card slide-in">
+      <i class="fa-solid fa-database text-3xl text-neon mb-2"></i>
+      <h3 class="matrix">SQL Injection</h3>
+      <p>Test SQLi via the search page. Try payloads like <code>' OR '1'='1</code>.</p>
+      <a href="/labs/1" class="button">Go to Lab 1</a>
+      <div class="progress-bar"><div class="progress-bar-inner"></div></div>
+    </div>
+    <div class="card slide-in">
+      <i class="fa-solid fa-bug text-3xl text-neon mb-2"></i>
+      <h3 class="matrix">Stored XSS</h3>
+      <p>Submit comments with scripts to test XSS vulnerabilities.</p>
+      <a href="/labs/2" class="button">Go to Lab 2</a>
+      <div class="progress-bar"><div class="progress-bar-inner"></div></div>
+    </div>
+    <div class="card slide-in">
+      <i class="fa-solid fa-user-lock text-3xl text-neon mb-2"></i>
+      <h3 class="matrix">Broken Authentication</h3>
+      <p>Login uses plain text passwords, no hashing or session.</p>
+      <a href="/labs/3" class="button">Go to Lab 3</a>
+      <div class="progress-bar"><div class="progress-bar-inner"></div></div>
+    </div>
+    <div class="card slide-in">
+      <i class="fa-solid fa-user-shield text-3xl text-neon mb-2"></i>
+      <h3 class="matrix">Broken Access Control</h3>
+      <p>Admin dashboard is accessible to anyone, no auth check.</p>
+      <a href="/admin" class="button">Admin Panel</a>
+      <div class="progress-bar"><div class="progress-bar-inner"></div></div>
+    </div>
+    <div class="card slide-in">
+      <i class="fa-solid fa-key text-3xl text-neon mb-2"></i>
+      <h3 class="matrix">Sensitive Data Exposure</h3>
+      <p>Config page exposes API keys and DB passwords.</p>
+      <a href="/config" class="button">Config Page</a>
+      <div class="progress-bar"><div class="progress-bar-inner"></div></div>
+    </div>
+    <div class="card slide-in">
+      <i class="fa-solid fa-cogs text-3xl text-neon mb-2"></i>
+      <h3 class="matrix">Security Misconfiguration</h3>
+      <p>Debug info exposed, insecure settings.</p>
+      <a href="/config" class="button">Go to Lab 5</a>
+      <div class="progress-bar"><div class="progress-bar-inner"></div></div>
+    </div>
+  </div>
+  <div class="terminal-box fade-in mt-8">
+    <div class="console-messages"></div>
+  </div>
+</div>

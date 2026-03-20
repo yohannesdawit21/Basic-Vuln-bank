@@ -1,0 +1,63 @@
+<!-- Content for admin page -->
+<div class="matrix-bg absolute inset-0 z-0"></div>
+<div class="relative z-10">
+  <div class="ctf-card neon-glass p-6 mb-8 animate-flicker">
+    <h1 class="text-3xl font-extrabold text-blue-400 mb-2 text-center hacker-font animate-typing">CTF Challenge: Broken Access Control Lab</h1>
+    <div class="flex items-center justify-center gap-2 mb-2">
+      <i class="fa-solid fa-user-shield text-yellow-400 text-2xl animate-flicker"></i>
+      <span class="text-lg text-yellow-300 font-mono">Can you access the admin panel?</span>
+    </div>
+    <div class="text-center text-gray-300 mb-2">
+      <span class="font-bold text-blue-400">Goal:</span> Access the admin dashboard without proper authorization and capture the flag.
+    </div>
+    <div class="flex justify-center mb-2">
+      <span class="bg-black bg-opacity-60 rounded px-3 py-1 text-blue-300 font-mono animate-flicker">Hint: Try accessing <code>/admin</code> directly.</span>
+    </div>
+    <div class="flex justify-center mb-2">
+      <span class="text-xs text-yellow-400">Flag format: <code>CTF{access_control_broken}</code></span>
+    </div>
+    <div class="progress-bar-container mt-4">
+      <div class="progress-bar hacker-progress animate-ripple" style="width: 40%"></div>
+      <span class="text-xs text-blue-400 ml-2">Lab Progress: Broken Access Control</span>
+    </div>
+    <div class="console-log mt-4 bg-black bg-opacity-70 rounded p-2 text-blue-300 font-mono text-xs animate-flicker">
+      <span>&gt; Welcome to the Broken Access Control CTF Lab. Try to access the admin panel without proper permissions!</span>
+    </div>
+  </div>
+  <!-- Admin panel content below -->
+<div class="flex">
+  <aside class="w-64 bg-blue-900 text-white min-h-[60vh] rounded-xl shadow-lg p-6 mr-8 animate-flicker">
+    <h3 class="text-xl font-bold mb-6"><i class="fa-solid fa-user-shield"></i> Admin Panel</h3>
+    <nav>
+      <ul class="space-y-4">
+        <li><a href="/admin" class="hover:text-blue-300 transition"><i class="fa-solid fa-gauge"></i> Dashboard</a></li>
+        <li><a href="/config" class="hover:text-blue-300 transition"><i class="fa-solid fa-gears"></i> Config</a></li>
+      </ul>
+    </nav>
+  </aside>
+  <div class="flex-1">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+      <div class="bg-black bg-opacity-70 rounded-xl shadow p-6 neon-glass animate-flicker">
+        <h4 class="font-semibold text-lg mb-2 text-blue-400">Users</h4>
+        <ul>
+          <% users.forEach(function(u) { %>
+            <li class="mb-2 flex items-center gap-2"><i class="fa-solid fa-user text-yellow-400 animate-flicker"></i> <span class="text-blue-300 hacker-font"><%= u.username %></span></li>
+          <% }); %>
+        </ul>
+      </div>
+      <div class="bg-black bg-opacity-70 rounded-xl shadow p-6 neon-glass animate-flicker">
+        <h4 class="font-semibold text-lg mb-2 text-yellow-400">Comments</h4>
+        <ul>
+          <% comments.forEach(function(c) { %>
+            <li class="mb-2 text-yellow-300"><%- c.comment %></li>
+          <% }); %>
+        </ul>
+      </div>
+    </div>
+    <div class="bg-black bg-opacity-70 rounded-xl shadow p-6 neon-glass animate-flicker">
+      <h4 class="font-semibold text-lg mb-2 text-pink-400">Stats</h4>
+      <p class="text-blue-300">Broken access control: anyone can access this dashboard.</p>
+    </div>
+  </div>
+</div>
+</div>

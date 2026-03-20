@@ -1,0 +1,270 @@
+/* Hacker-style UI: dark, neon, matrix, glassmorphism, animations */
+
+body {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  color: #00ff9f;
+  font-family: 'Fira Mono', 'Consolas', monospace;
+  min-height: 100vh;
+  margin: 0;
+  overflow-x: hidden;
+  transition: background 0.5s;
+}
+
+.matrix-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+}
+
+header,
+main,
+footer,
+.sidebar {
+  position: relative;
+  z-index: 2;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  background: #1e293b;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #00ff9f;
+  border-radius: 4px;
+}
+
+.navbar {
+  background: rgba(15, 23, 42, 0.95);
+  box-shadow: 0 2px 16px #00ff9f33;
+  padding: 1rem 2rem;
+  border-bottom: 1px solid #00ff9f44;
+}
+
+.navbar a {
+  color: #00ff9f;
+  font-weight: 700;
+  margin: 0 1rem;
+  text-shadow: 0 0 8px #00ff9f;
+  transition: color 0.2s, text-shadow 0.2s;
+}
+
+.navbar a:hover {
+  color: #00bfff;
+  text-shadow: 0 0 16px #00bfff, 0 0 8px #00ff9f;
+}
+
+.hero {
+  text-align: center;
+  margin-top: 3rem;
+  margin-bottom: 2rem;
+}
+
+.hero-title {
+  font-size: 2.5rem;
+  color: #00ff9f;
+  text-shadow: 0 0 16px #00ff9f, 0 0 32px #00bfff;
+  animation: flicker 2s infinite;
+}
+
+.hero-subtitle {
+  font-size: 1.2rem;
+  color: #b6ffe0;
+  margin-top: 1rem;
+  text-shadow: 0 0 8px #00ff9f;
+}
+
+.terminal-box {
+  background: rgba(15, 23, 42, 0.7);
+  border-radius: 12px;
+  box-shadow: 0 4px 32px #00ff9f33;
+  padding: 1.5rem;
+  margin: 2rem auto;
+  max-width: 900px;
+  color: #00ff9f;
+  font-size: 1.1rem;
+  backdrop-filter: blur(8px);
+  border: 1px solid #00ff9f44;
+}
+
+.card {
+  background: rgba(30, 41, 59, 0.7);
+  border-radius: 16px;
+  box-shadow: 0 4px 32px #00ff9f33;
+  padding: 2rem;
+  margin: 1rem 0;
+  color: #b6ffe0;
+  backdrop-filter: blur(6px);
+  border: 1px solid #00ff9f44;
+  transition: box-shadow 0.3s, border 0.3s;
+}
+
+.card:hover {
+  box-shadow: 0 8px 48px #00ff9f66;
+  border: 1px solid #00bfff;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  white-space: nowrap;
+  background: #00ff9f;
+  color: #0f172a;
+  border: none;
+  border-radius: 8px;
+  padding: 0.75rem 1.5rem;
+  font-size: 1.05rem;
+  box-shadow: 0 0 16px #00ff9f;
+  cursor: pointer;
+  margin: 0.5rem 0;
+  transition: background 0.2s, box-shadow 0.2s, color 0.2s;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.button-inline {
+  font-size: 0.95rem;
+  padding: 0.3rem 0.7rem;
+  margin: 0 0.2rem;
+  vertical-align: middle;
+}
+
+.button:hover {
+  background: #00bfff;
+  color: #fff;
+  box-shadow: 0 0 32px #00bfff, 0 0 16px #00ff9f;
+  animation: pulse 1s infinite;
+}
+
+.ripple {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.45);
+  transform: translate(-50%, -50%) scale(0);
+  animation: rippleExpand 0.6s ease-out forwards;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 12px;
+  background: #1e293b;
+  border-radius: 6px;
+  overflow: hidden;
+  margin: 1rem 0;
+}
+
+.progress-bar-inner {
+  height: 100%;
+  background: linear-gradient(90deg, #00ff9f, #00bfff, #a21caf);
+  width: 0;
+  border-radius: 6px;
+  transition: width 1.2s ease;
+}
+
+.matrix {
+  color: #00ff9f;
+  background: transparent;
+  font-size: 1.1rem;
+  letter-spacing: 2px;
+  animation: matrix-fade 2s infinite;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.sidebar {
+  transition: width 0.25s ease, padding 0.25s ease, margin 0.25s ease;
+}
+
+.sidebar.collapsed {
+  width: 0 !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+  margin-right: 0 !important;
+  overflow: hidden;
+  border: 0;
+}
+
+.fade-in {
+  opacity: 0;
+  animation: fadeIn 1.2s forwards;
+}
+
+.slide-in {
+  transform: translateY(40px);
+  opacity: 0;
+  animation: slideIn 1.2s forwards;
+}
+
+@keyframes flicker {
+  0%,
+  100% { opacity: 1; }
+  10% { opacity: 0.8; }
+  20% { opacity: 0.6; }
+  30% { opacity: 0.9; }
+  40% { opacity: 0.7; }
+  50% { opacity: 1; }
+  60% { opacity: 0.8; }
+  70% { opacity: 0.6; }
+  80% { opacity: 0.9; }
+  90% { opacity: 0.7; }
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 16px #00ff9f; }
+  50% { box-shadow: 0 0 32px #00bfff, 0 0 16px #00ff9f; }
+  100% { box-shadow: 0 0 16px #00ff9f; }
+}
+
+@keyframes matrix-fade {
+  0%,
+  100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+@keyframes slideIn {
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes rippleExpand {
+  to {
+    transform: translate(-50%, -50%) scale(12);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 1rem;
+  }
+
+  .navbar {
+    padding: 0.75rem 1rem;
+  }
+
+  .navbar ul {
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+}

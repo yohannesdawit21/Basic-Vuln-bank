@@ -1,0 +1,39 @@
+<div class="sidebar bg-dark text-white">
+  <div class="sidebar-header p-3">
+    <h4><i class="fa-solid fa-shield-halved"></i> VulnLab</h4>
+  </div>
+  <ul class="nav flex-column">
+    <li class="nav-item"><a class="nav-link text-white" href="/"><i class="fa-solid fa-house"></i> Home</a></li>
+    <li class="nav-item"><a class="nav-link text-white" href="/login"><i class="fa-solid fa-user"></i> Login</a></li>
+    <li class="nav-item"><a class="nav-link text-white" href="/search"><i class="fa-solid fa-magnifying-glass"></i> Search</a></li>
+    <li class="nav-item"><a class="nav-link text-white" href="/comments"><i class="fa-solid fa-comments"></i> Comments</a></li>
+    <li class="nav-item"><a class="nav-link text-white" href="/admin"><i class="fa-solid fa-user-shield"></i> Admin</a></li>
+    <li class="nav-item"><a class="nav-link text-white" href="/config"><i class="fa-solid fa-gears"></i> Config</a></li>
+  </ul>
+</div>
+<style>
+.sidebar {
+  width: 220px;
+  min-height: 100vh;
+  position: fixed;
+  left: 0;
+  top: 0;
+  background: #212529;
+  color: #fff;
+  z-index: 100;
+}
+.main-content {
+  margin-left: 220px;
+}
+.sidebar .nav-link {
+  padding: 12px 20px;
+  transition: background 0.2s;
+}
+.sidebar .nav-link:hover {
+  background: #343a40;
+  color: #ffc107;
+}
+.sidebar-header {
+  border-bottom: 1px solid #444;
+}
+</style>

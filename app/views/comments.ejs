@@ -1,0 +1,45 @@
+<!-- Content for comments page -->
+<div class="matrix-bg absolute inset-0 z-0"></div>
+<div class="relative z-10">
+  <div class="ctf-card neon-glass p-6 mb-8 animate-flicker">
+    <h1 class="text-3xl font-extrabold text-pink-400 mb-2 text-center hacker-font animate-typing">CTF Challenge: XSS Lab</h1>
+    <div class="flex items-center justify-center gap-2 mb-2">
+      <i class="fa-solid fa-bug text-yellow-400 text-2xl animate-flicker"></i>
+      <span class="text-lg text-yellow-300 font-mono">Can you exploit the comments?</span>
+    </div>
+    <div class="text-center text-gray-300 mb-2">
+      <span class="font-bold text-green-400">Goal:</span> Inject a script to trigger an alert and capture the flag.
+    </div>
+    <div class="flex justify-center mb-2">
+      <span class="bg-black bg-opacity-60 rounded px-3 py-1 text-pink-300 font-mono animate-flicker">Hint: Try <code>&lt;script&gt;alert('XSS')&lt;/script&gt;</code></span>
+    </div>
+    <div class="flex justify-center mb-2">
+      <span class="text-xs text-green-400">Flag format: <code>CTF{xss_success}</code></span>
+    </div>
+    <div class="progress-bar-container mt-4">
+      <div class="progress-bar hacker-progress animate-ripple" style="width: 40%"></div>
+      <span class="text-xs text-pink-400 ml-2">Lab Progress: XSS</span>
+    </div>
+    <div class="console-log mt-4 bg-black bg-opacity-70 rounded p-2 text-pink-300 font-mono text-xs animate-flicker">
+      <span>&gt; Welcome to the XSS CTF Lab. Add your payload as a comment and look for vulnerabilities!</span>
+    </div>
+  </div>
+  <!-- Comments form and results below -->
+<div class="max-w-xl mx-auto">
+  <h2 class="text-2xl font-bold text-green-700 mb-6 text-center animate-typing">Comments</h2>
+  <form method="POST" class="mb-6 neon-glass">
+    <textarea name="comment" placeholder="Add comment" class="w-full py-2 px-4 rounded-lg border border-pink-400 focus:border-yellow-500 focus:ring-2 focus:ring-pink-200 transition mb-2 hacker-font"></textarea>
+    <button class="bg-pink-500 text-black px-6 py-2 rounded-lg shadow hover:bg-pink-600 transition font-bold animate-flicker">Submit</button>
+  </form>
+  <div class="grid grid-cols-1 gap-4">
+    <% comments.forEach(function(c) { %>
+      <div class="bg-black bg-opacity-70 rounded-xl shadow p-4 neon-glass animate-flicker">
+        <%- c.comment %>
+      </div>
+    <% }); %>
+  </div>
+  <div class="mt-4 text-pink-400 text-sm text-center animate-flicker">
+    <span>Try XSS: <code>&lt;script&gt;alert('XSS')&lt;/script&gt;</code></span>
+  </div>
+</div>
+</div>
