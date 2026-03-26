@@ -1,6 +1,6 @@
-# VulnLab: Cybersecurity Training Dashboard
+# VulnReport: Security Review Dashboard
 
-FOR EDUCATIONAL USE ONLY. This project is intentionally vulnerable and must only be used in a controlled local lab.
+FOR EDUCATIONAL USE ONLY. This project now serves as a remediated secure-coding lab for reviewing common web vulnerabilities and their fixes in a controlled local environment.
 
 ## Ethical Warning
 - Do not deploy this application to public infrastructure.
@@ -8,7 +8,7 @@ FOR EDUCATIONAL USE ONLY. This project is intentionally vulnerable and must only
 - Use this project only for defensive learning, secure coding practice, and authorized security training.
 
 ## Overview
-VulnLab is a Node.js + Express + SQLite training application with a hacker-themed interface and intentionally insecure modules for hands-on practice.
+VulnReport is a Node.js + Express + SQLite training application focused on reviewing remediated findings and validating secure defaults.
 
 ## Tech Stack
 - Node.js + Express
@@ -18,18 +18,17 @@ VulnLab is a Node.js + Express + SQLite training application with a hacker-theme
 - Font Awesome icons
 - Custom frontend assets in app/public/styles.css and app/public/script.js
 
-## Included Lab Modules
-- SQL Injection: search workflow
-- Stored XSS: comments workflow
-- Broken Authentication: login workflow
-- Broken Access Control: admin workflow
-- Sensitive Data Exposure: config workflow
-- Security Misconfiguration: debug-style behavior and exposed details
+## Included Review Modules
+- Search defense
+- Comment safety
+- Authentication hardening
+- Admin access control
+- Config hygiene
+- Runtime safety defaults
 
 ## Project Structure
 - app/: Express app, views, static files, database
 - scripts/: setup, run, and smoke-test scripts
-- pocs/: proof-of-concept payload examples
 - report/: pentest report template
 - docs/: reference notes and cheatsheets
 
@@ -58,7 +57,7 @@ From scripts/:
 - bash run.sh: start the server (auto-handles stale process on port 3000)
 - bash test.sh: smoke test endpoints only (no exploit execution)
 
-## Default Training Credentials
+## Default Demo Credentials
 - admin / Admin123
 - user / user123
 
@@ -66,16 +65,13 @@ From scripts/:
 - /: Home dashboard
 - /labs: Labs index
 - /labs/1 to /labs/4: individual lab pages
-- /login: Broken Authentication lab
-- /search: SQL Injection lab
-- /comments: Stored XSS lab
-- /admin: Broken Access Control lab
-- /config: Sensitive Data Exposure lab
+- /login: Authentication review
+- /search: Safe search workflow
+- /comments: Safe comment workflow
+- /admin: Admin-only dashboard
+- /config: Admin-only security configuration
 
-## PoC and Report Assets
-- pocs/sqli.txt
-- pocs/xss.txt
-- pocs/auth-bypass.md
+## Report Assets
 - report/pentest_report.md
 
 ## Troubleshooting
@@ -87,4 +83,4 @@ From scripts/:
   - Confirm server starts from app/server.js via scripts/run.sh.
 
 ## Disclaimer
-This application intentionally violates secure coding practices. It is designed for training only and should never be treated as production-ready software.
+This application is a local training project for secure coding review. It should still be treated as lab software rather than production infrastructure.

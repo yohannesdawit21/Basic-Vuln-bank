@@ -5,7 +5,7 @@ set -e
 # Install Node.js dependencies
 cd "$(dirname "$0")/../app"
 echo "Installing Node.js dependencies..."
-npm install express sqlite3
+npm install
 
 # Initialize SQLite database
 node init-db.js

@@ -1,6 +1,6 @@
 <div class="flex justify-center items-center min-h-[60vh]">
   <div class="card slide-in w-full max-w-md">
-    <h2 class="hero-title mb-6 text-center" data-text="Login to VulnLab">Login to VulnLab</h2>
+    <h2 class="hero-title mb-6 text-center" data-text="Login to VulnReport">Login to VulnReport</h2>
     <% if (error) { %>
       <div class="bg-red-100 text-red-700 rounded p-2 mb-4 text-center"><%= error %></div>
     <% } %>
@@ -16,11 +16,11 @@
       <button type="submit" class="w-full button">Login</button>
     </form>
     <div class="mt-4 text-center text-neon text-sm">
-      Try: <code>admin/Admin123</code> or <code>user/user123</code>
+      Demo accounts remain available for local testing: <code>admin/Admin123</code> and <code>user/user123</code>.
     </div>
     <div class="progress-bar mt-4"><div class="progress-bar-inner"></div></div>
     <div class="terminal-box fade-in mt-6">
-      <div class="console-messages"></div>
+      <div class="console-messages">Sessions are regenerated after login and cookies are issued with safer defaults.</div>
     </div>
   </div>
 </div>

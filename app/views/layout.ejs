@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>VulnLab | Dashboard</title>
+  <title>VulnReport | Security Dashboard</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="/styles.css">
@@ -13,15 +13,23 @@
     <nav class="container mx-auto flex items-center justify-between py-4">
       <div class="flex items-center gap-2">
         <i class="fa-solid fa-shield-halved text-2xl"></i>
-        <span class="font-bold text-xl">VulnLab</span>
+        <span class="font-bold text-xl">VulnReport</span>
       </div>
       <ul class="flex gap-6">
         <li><a href="/" class="font-semibold transition">Home</a></li>
-        <li><a href="/login" class="font-semibold transition">Login</a></li>
         <li><a href="/search" class="font-semibold transition">Search</a></li>
         <li><a href="/comments" class="font-semibold transition">Comments</a></li>
-        <li><a href="/admin" class="font-semibold transition">Admin</a></li>
         <li><a href="/labs" class="font-semibold transition">Labs</a></li>
+        <% if (currentUser) { %>
+          <li><a href="/admin" class="font-semibold transition">Admin</a></li>
+          <li>
+            <form method="POST" action="/logout">
+              <button type="submit" class="font-semibold transition">Logout</button>
+            </form>
+          </li>
+        <% } else { %>
+          <li><a href="/login" class="font-semibold transition">Login</a></li>
+        <% } %>
       </ul>
     </nav>
   </header>
@@ -30,16 +38,14 @@
       <h3 class="text-xl font-bold mb-6"><i class="fa-solid fa-user-shield"></i> Modules</h3>
       <nav>
         <ul class="space-y-4">
-          <li><a href="/admin" class="hover:text-neon transition"><i class="fa-solid fa-gauge"></i> Admin Dashboard</a></li>
-          <li><a href="/labs/1" class="lab-link hover:text-neon transition"><i class="fa-solid fa-flask"></i> Lab 1: SQL Injection</a></li>
-          <li><a href="/labs/2" class="lab-link hover:text-neon transition"><i class="fa-solid fa-flask"></i> Lab 2: XSS</a></li>
-          <li><a href="/labs/3" class="lab-link hover:text-neon transition"><i class="fa-solid fa-flask"></i> Lab 3: Broken Auth</a></li>
-          <li><a href="/labs/4" class="lab-link hover:text-neon transition"><i class="fa-solid fa-flask"></i> Lab 4: Sensitive Data</a></li>
-          <li><a href="/config" class="hover:text-neon transition"><i class="fa-solid fa-gears"></i> Config</a></li>
-          <li><a href="/report/pentest_report.md" class="hover:text-neon transition"><i class="fa-solid fa-file-shield"></i> Pentest Report</a></li>
-          <li><a href="/pocs/sqli.txt" class="hover:text-neon transition"><i class="fa-solid fa-bug"></i> PoC: SQLi</a></li>
-          <li><a href="/pocs/xss.txt" class="hover:text-neon transition"><i class="fa-solid fa-bug"></i> PoC: XSS</a></li>
-          <li><a href="/pocs/auth-bypass.md" class="hover:text-neon transition"><i class="fa-solid fa-bug"></i> PoC: Auth Bypass</a></li>
+          <% if (currentUser && currentUser.role === 'admin') { %>
+            <li><a href="/admin" class="hover:text-neon transition"><i class="fa-solid fa-gauge"></i> Admin Dashboard</a></li>
+            <li><a href="/config" class="hover:text-neon transition"><i class="fa-solid fa-gears"></i> Security Config</a></li>
+          <% } %>
+          <li><a href="/labs/1" class="lab-link hover:text-neon transition"><i class="fa-solid fa-flask"></i> Lab 1: Search Defense</a></li>
+          <li><a href="/labs/2" class="lab-link hover:text-neon transition"><i class="fa-solid fa-flask"></i> Lab 2: Comment Safety</a></li>
+          <li><a href="/labs/3" class="lab-link hover:text-neon transition"><i class="fa-solid fa-flask"></i> Lab 3: Auth Hardening</a></li>
+          <li><a href="/labs/4" class="lab-link hover:text-neon transition"><i class="fa-solid fa-flask"></i> Lab 4: Access Control</a></li>
           <li><a href="/about" class="hover:text-neon transition"><i class="fa-solid fa-circle-info"></i> About/Help</a></li>
         </ul>
       </nav>
@@ -53,9 +59,9 @@
   </div>
   <script src="/script.js" defer></script>
   <footer class="bg-gray-900 text-neon shadow-inner py-4 mt-auto">
-    <div class="container mx-auto text-center text-neon text-sm">
-      &copy; 2026 VulnLab. For educational use only. | <i class="fa-solid fa-skull-crossbones"></i> Hacker Lab<br>
-      <span class="block mt-2"><i class="fa-solid fa-triangle-exclamation"></i> <strong>Ethical Warning:</strong> This app is intentionally vulnerable for training. Do NOT use in production.</span>
+      <div class="container mx-auto text-center text-neon text-sm">
+      &copy; 2026 VulnReport. Secure coding lab dashboard.<br>
+      <span class="block mt-2"><i class="fa-solid fa-shield-halved"></i> <strong>Focus:</strong> Review how the previous findings were remediated and verify the safer defaults.</span>
       <span class="block mt-2"><a href="/about" class="hover:text-neon"><i class="fa-solid fa-circle-info"></i> About & Help</a></span>
     </div>
   </footer>

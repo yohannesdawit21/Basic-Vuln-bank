@@ -1,52 +1,52 @@
 <!-- Labs Page: Hacker-themed CTF modules -->
 <div class="matrix-bg absolute inset-0 z-0"></div>
 <div class="relative z-10">
-  <h1 class="text-3xl font-extrabold text-neon mb-6 text-center hacker-font animate-typing">CTF Lab Modules</h1>
+  <h1 class="text-3xl font-extrabold text-neon mb-6 text-center hacker-font animate-typing">Security Review Modules</h1>
   <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
     <div class="card slide-in">
       <i class="fa-solid fa-database text-3xl text-neon mb-2"></i>
-      <h3 class="matrix">Lab 1: SQL Injection</h3>
-      <p>Practice SQLi attacks and learn how to exploit vulnerable queries.</p>
-      <a href="/search" class="button">Go to SQLi Lab</a>
+      <h3 class="matrix">Lab 1: Search Defense</h3>
+      <p>Confirm the search workflow now uses parameterized queries and bounded input.</p>
+      <a href="/search" class="button">Open Search</a>
       <div class="progress-bar"><div class="progress-bar-inner"></div></div>
     </div>
     <div class="card slide-in">
       <i class="fa-solid fa-bug text-3xl text-neon mb-2"></i>
-      <h3 class="matrix">Lab 2: Stored XSS</h3>
-      <p>Submit comments with scripts to test XSS vulnerabilities.</p>
-      <a href="/comments" class="button">Go to XSS Lab</a>
+      <h3 class="matrix">Lab 2: Comment Safety</h3>
+      <p>Verify comment content is safely encoded and shown as text rather than executed markup.</p>
+      <a href="/comments" class="button">Open Comments</a>
       <div class="progress-bar"><div class="progress-bar-inner"></div></div>
     </div>
     <div class="card slide-in">
       <i class="fa-solid fa-user-lock text-3xl text-neon mb-2"></i>
-      <h3 class="matrix">Lab 3: Broken Authentication</h3>
-      <p>Login uses plain text passwords, no hashing or session.</p>
-      <a href="/login" class="button">Go to Auth Lab</a>
+      <h3 class="matrix">Lab 3: Auth Hardening</h3>
+      <p>Review the hashed password storage and authenticated session flow.</p>
+      <a href="/login" class="button">Open Login</a>
       <div class="progress-bar"><div class="progress-bar-inner"></div></div>
     </div>
     <div class="card slide-in">
       <i class="fa-solid fa-user-shield text-3xl text-neon mb-2"></i>
-      <h3 class="matrix">Lab 4: Broken Access Control</h3>
-      <p>Admin dashboard is accessible to anyone, no auth check.</p>
-      <a href="/admin" class="button">Go to Admin Lab</a>
+      <h3 class="matrix">Lab 4: Access Control</h3>
+      <p>Check that the admin dashboard and config route require an admin session.</p>
+      <a href="/admin" class="button">Open Admin</a>
       <div class="progress-bar"><div class="progress-bar-inner"></div></div>
     </div>
     <div class="card slide-in">
       <i class="fa-solid fa-key text-3xl text-neon mb-2"></i>
-      <h3 class="matrix">Lab 5: Sensitive Data Exposure</h3>
-      <p>Config page exposes API keys and DB passwords.</p>
-      <a href="/config" class="button">Go to Config Lab</a>
+      <h3 class="matrix">Lab 5: Config Hygiene</h3>
+      <p>Inspect the admin config view to confirm secrets are no longer rendered into the page.</p>
+      <a href="/config" class="button">Open Config</a>
       <div class="progress-bar"><div class="progress-bar-inner"></div></div>
     </div>
     <div class="card slide-in">
       <i class="fa-solid fa-cogs text-3xl text-neon mb-2"></i>
-      <h3 class="matrix">Lab 6: Security Misconfiguration</h3>
-      <p>Debug info exposed, insecure settings.</p>
-      <a href="/config" class="button">Go to Misconfig Lab</a>
+      <h3 class="matrix">Lab 6: Runtime Safety</h3>
+      <p>Verify that framework headers are disabled and the app no longer defaults to debug-style behavior.</p>
+      <a href="/config" class="button">Review Runtime</a>
       <div class="progress-bar"><div class="progress-bar-inner"></div></div>
     </div>
   </div>
   <div class="terminal-box fade-in mt-8">
-    <div class="console-messages">System scanning... Labs loaded. Select a module to begin your hacking session.</div>
+    <div class="console-messages">System scanning complete. Select a module to validate the remediation work.</div>
   </div>
 </div>

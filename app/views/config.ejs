@@ -1,10 +1,11 @@
 <!-- Content for config page -->
 <div class="max-w-xl mx-auto">
-  <h2 class="text-2xl font-bold text-purple-700 mb-6 text-center">Config</h2>
+  <h2 class="text-2xl font-bold text-purple-700 mb-6 text-center">Security Configuration</h2>
   <div class="bg-white rounded-xl shadow p-6 mb-4">
-    <div class="mb-2"><strong>API_KEY:</strong> <span class="text-monospace text-blue-700"><%= apiKey %></span></div>
-    <div class="mb-2"><strong>DB_PASSWORD:</strong> <span class="text-monospace text-red-700"><%= dbPassword %></span></div>
-    <div class="mb-2"><strong>Debug Mode:</strong> <span class="text-monospace text-green-700"><%= debug ? 'Enabled' : 'Disabled' %></span></div>
+    <div class="mb-2"><strong>Node Environment:</strong> <span class="text-monospace text-blue-700"><%= config.nodeEnv %></span></div>
+    <div class="mb-2"><strong>Session Cookies:</strong> <span class="text-monospace text-red-700"><%= config.sessionCookie %></span></div>
+    <div class="mb-2"><strong>Data Store:</strong> <span class="text-monospace text-green-700"><%= config.dataStore %></span></div>
+    <div class="mb-2"><strong>Secrets Exposed:</strong> <span class="text-monospace text-green-700"><%= config.secretsExposed ? 'Yes' : 'No' %></span></div>
   </div>
-  <p class="text-gray-600">Sensitive data exposure: API key and DB password are visible here.</p>
+  <p class="text-gray-600">Operational status is visible here for admins, but secret values stay out of the rendered response.</p>
 </div>

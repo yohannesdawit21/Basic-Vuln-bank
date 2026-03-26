@@ -1,16 +1,13 @@
-# Pentest Cheatsheet
+# Security Validation Cheatsheet
 
 ## Useful Commands
 
 ### curl
-- SQLi: `curl "http://localhost:3000/search?q=' OR '1'='1"`
-- XSS: `curl -d "comment=<script>alert('XSS')</script>" http://localhost:3000/comments`
-- Admin: `curl http://localhost:3000/admin`
-- Config: `curl http://localhost:3000/config`
-
-### sqlmap
-- Basic usage: `sqlmap -u "http://localhost:3000/search?q=test" --batch --dump`
+- Search safely: `curl "http://localhost:3000/search?q=admin"`
+- Check access control: `curl -i http://localhost:3000/admin`
+- Check config access: `curl -i http://localhost:3000/config`
+- Review headers: `curl -I http://localhost:3000/search`
 
 ## Tips
-- Always test in a safe, local environment
-- Never attack unauthorized systems
+- Validate remediations in a safe, local environment
+- Prefer confirming expected defenses over replaying exploit payloads

@@ -2,35 +2,77 @@
 <div class="matrix-bg absolute inset-0 z-0"></div>
 <div class="relative z-10">
   <div class="ctf-card neon-glass p-6 mb-8 animate-flicker">
-    <h1 class="text-3xl font-extrabold text-pink-400 mb-2 text-center hacker-font animate-typing">CTF Challenge: XSS Lab</h1>
+    <h1 class="text-3xl font-extrabold text-pink-400 mb-2 text-center hacker-font animate-typing">Comments Review</h1>
     <div class="flex items-center justify-center gap-2 mb-2">
       <i class="fa-solid fa-bug text-yellow-400 text-2xl animate-flicker"></i>
-      <span class="text-lg text-yellow-300 font-mono">Can you exploit the comments?</span>
+      <span class="text-lg text-yellow-300 font-mono">Comment content is now rendered safely.</span>
     </div>
     <div class="text-center text-gray-300 mb-2">
-      <span class="font-bold text-green-400">Goal:</span> Inject a script to trigger an alert and capture the flag.
+      <span class="font-bold text-green-400">Goal:</span> Confirm user content appears as plain text and does not execute in the browser.
     </div>
     <div class="flex justify-center mb-2">
-      <span class="bg-black bg-opacity-60 rounded px-3 py-1 text-pink-300 font-mono animate-flicker">Hint: Try <code>&lt;script&gt;alert('XSS')&lt;/script&gt;</code></span>
-    </div>
-    <div class="flex justify-center mb-2">
-      <span class="text-xs text-green-400">Flag format: <code>CTF{xss_success}</code></span>
+      <span class="bg-black bg-opacity-60 rounded px-3 py-1 text-pink-300 font-mono animate-flicker">Markup is encoded before storage, so tags stay visible as text.</span>
     </div>
     <div class="progress-bar-container mt-4">
       <div class="progress-bar hacker-progress animate-ripple" style="width: 40%"></div>
       <span class="text-xs text-pink-400 ml-2">Lab Progress: XSS</span>
     </div>
     <div class="console-log mt-4 bg-black bg-opacity-70 rounded p-2 text-pink-300 font-mono text-xs animate-flicker">
-      <span>&gt; Welcome to the XSS CTF Lab. Add your payload as a comment and look for vulnerabilities!</span>
+      <span>&gt; Stored comment content is escaped to prevent script execution.</span>
     </div>
+    <div id="flag-challenge" class="mt-4 bg-black bg-opacity-80 border border-yellow-400 rounded-xl p-5 neon-glass">
+      <h3 class="text-xl font-bold text-yellow-300 mb-2 text-center">Flag Challenge</h3>
+      <% if (challengeUnlocked) { %>
+        <p class="text-center text-green-300 font-mono mb-3">Flag unlocked: <code><%= teachingFlag %></code></p>
+      <% } else { %>
+        <p class="text-center text-yellow-100 mb-3">Submit a classic script-style payload in the comment box to unlock the flag, then submit it here.</p>
+      <% } %>
+      <form method="GET" action="/comments#flag-challenge" class="space-y-3">
+        <% if (challengeUnlocked) { %>
+          <input type="hidden" name="challenge" value="xss">
+        <% } %>
+        <input
+          type="text"
+          name="flag"
+          value="<%= flagAttempt || '' %>"
+          placeholder="Paste the flag here"
+          class="w-full py-2 px-4 rounded-lg border border-yellow-400 focus:border-pink-500 focus:ring-2 focus:ring-yellow-200 transition hacker-font"
+        >
+        <button class="w-full bg-green-400 text-black px-6 py-2 rounded-lg shadow hover:bg-green-300 transition font-bold animate-flicker">
+          Submit Flag
+        </button>
+      </form>
+    </div>
+    <% if (flagAttempt && !challengeUnlocked) { %>
+      <div class="mt-4 bg-red-100 text-red-700 rounded-xl p-3 text-center animate-flicker">
+        Unlock the flag first by submitting a script-style teaching payload in the comment form.
+      </div>
+    <% } %>
+    <% if (flagAttempt && challengeUnlocked && !flagSolved) { %>
+      <div class="mt-4 bg-red-100 text-red-700 rounded-xl p-3 text-center animate-flicker">
+        Not quite. Copy the unlocked flag exactly and submit it again.
+      </div>
+    <% } %>
+    <% if (flagSolved) { %>
+      <div id="flag-success" class="celebration-panel mt-4 bg-gradient-to-r from-green-400 via-yellow-300 to-pink-400 text-black rounded-2xl p-6 shadow-2xl text-center animate-flicker" data-celebrate="true">
+        <div class="celebration-badge text-4xl mb-2">WOOHOO!</div>
+        <div class="text-lg font-extrabold mb-2">You got the flag!</div>
+        <p class="font-mono text-sm mb-3"><%= teachingFlag %></p>
+        <p class="font-semibold">Comment safety challenge cleared. The payload was stored safely as text.</p>
+        <div class="celebration-confetti" aria-hidden="true"></div>
+      </div>
+    <% } %>
   </div>
   <!-- Comments form and results below -->
-<div class="max-w-xl mx-auto">
+<div id="comments-board" class="max-w-xl mx-auto">
   <h2 class="text-2xl font-bold text-green-700 mb-6 text-center animate-typing">Comments</h2>
-  <form method="POST" class="mb-6 neon-glass">
+  <form method="POST" action="/comments#flag-challenge" class="mb-6 neon-glass">
     <textarea name="comment" placeholder="Add comment" class="w-full py-2 px-4 rounded-lg border border-pink-400 focus:border-yellow-500 focus:ring-2 focus:ring-pink-200 transition mb-2 hacker-font"></textarea>
     <button class="bg-pink-500 text-black px-6 py-2 rounded-lg shadow hover:bg-pink-600 transition font-bold animate-flicker">Submit</button>
   </form>
+  <% if (error) { %>
+    <div class="bg-pink-100 text-pink-700 rounded p-2 mt-4 text-center animate-flicker"><%= error %></div>
+  <% } %>
   <div class="grid grid-cols-1 gap-4">
     <% comments.forEach(function(c) { %>
       <div class="bg-black bg-opacity-70 rounded-xl shadow p-4 neon-glass animate-flicker">
@@ -39,7 +81,7 @@
     <% }); %>
   </div>
   <div class="mt-4 text-pink-400 text-sm text-center animate-flicker">
-    <span>Try XSS: <code>&lt;script&gt;alert('XSS')&lt;/script&gt;</code></span>
+    <span>Potentially dangerous markup is displayed harmlessly as encoded text.</span>
   </div>
 </div>
 </div>

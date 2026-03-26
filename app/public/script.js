@@ -165,6 +165,36 @@ function animateProgressBars() {
   });
 }
 
+function enhanceSearchChallengeFlow() {
+  const challenge = document.querySelector('#flag-challenge');
+  const success = document.querySelector('#flag-success');
+
+  if (success) {
+    success.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+    const confettiContainer = success.querySelector('.celebration-confetti');
+    if (confettiContainer && !confettiContainer.children.length) {
+      const colors = ['#00ff9f', '#00bfff', '#facc15', '#fb7185', '#ffffff'];
+
+      for (let index = 0; index < 28; index += 1) {
+        const piece = document.createElement('span');
+        piece.className = 'confetti-piece';
+        piece.style.left = `${Math.random() * 100}%`;
+        piece.style.background = colors[index % colors.length];
+        piece.style.animationDelay = `${Math.random() * 0.6}s`;
+        piece.style.setProperty('--confetti-drift', `${Math.round((Math.random() - 0.5) * 140)}px`);
+        confettiContainer.appendChild(piece);
+      }
+    }
+
+    return;
+  }
+
+  if (window.location.hash === '#flag-challenge' && challenge) {
+    challenge.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   createMatrixBg();
   sidebarToggle();
@@ -175,4 +205,5 @@ document.addEventListener('DOMContentLoaded', () => {
   startClockAndScanner();
   startConsoleMessages();
   animateProgressBars();
+  enhanceSearchChallengeFlow();
 });
